@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECN 101 – Elements of Microeconomics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE0;
+    --amber: #C8922A;
+    --amber-light: #E8B84B;
+    --amber-pale: #FDF3DC;
+    --rust: #B85C2A;
+    --rust-light: #E8D5C8;
+    --sage: #5A7A6A;
+    --sage-light: #D4E8DC;
+    --ink: #1A1208;
+    --ink-mid: #3D2E15;
+    --ink-soft: #6B5A3E;
+    --shadow: rgba(26,18,8,0.12);
+    --shadow-hard: rgba(26,18,8,0.25);
+    --correct: #3A7A50;
+    --correct-bg: #D4F0DE;
+    --wrong: #B83A3A;
+    --wrong-bg: #F0D4D4;
+    --timeout: #7A5A3A;
+    --timeout-bg: #F0E8D4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--ink);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow-hard);
+  }
+  .site-header .logo-badge {
+    background: var(--amber);
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .site-header .course-label {
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .site-header .course-label span {
+    color: var(--amber-light);
+    font-weight: 600;
+  }
+
+  /* ─── HOME SCREEN ─── */
+  #homeScreen {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--amber-pale);
+    border: 1.5px solid var(--amber);
+    color: var(--amber);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--cream-dark);
+    border: 1.5px solid #D9CDB8;
+    border-radius: 6px;
+    padding: 10px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat-pill .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-pill .lbl {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* topic grid */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .topic-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .topic-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--cream-dark);
+    border: 1.5px solid #C9BDA6;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-mid);
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .topic-chip:hover { border-color: var(--amber); background: var(--amber-pale); }
+  .topic-chip.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 3px 3px 0 var(--ink-mid);
+  }
+  .topic-chip .check { font-size: 0.7rem; opacity: 0; transition: opacity 0.15s; }
+  .topic-chip.active .check { opacity: 1; }
+
+  .topic-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    margin-top: 6px;
+  }
+  .btn-text {
+    background: none;
+    border: none;
+    color: var(--amber);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* qty & timer row */
+  .config-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .config-block { flex: 1; min-width: 200px; }
+  .config-block .section-label { margin-bottom: 10px; }
+  .qty-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .qty-btn {
+    background: var(--cream-dark);
+    border: 1.5px solid #C9BDA6;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink-mid);
+    transition: all 0.15s;
+  }
+  .qty-btn:hover { border-color: var(--amber); }
+  .qty-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .timer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    background: #C9BDA6;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-switch.on { background: var(--amber); }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: left 0.2s;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .toggle-switch.on::after { left: 21px; }
+  .toggle-label { font-size: 0.85rem; color: var(--ink-mid); font-weight: 500; }
+
+  .timer-slider-wrap { display: flex; align-items: center; gap: 10px; }
+  .timer-slider {
+    flex: 1;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+  .timer-val {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 1rem;
+    min-width: 38px;
+  }
+
+  .begin-btn {
+    width: 100%;
+    background: var(--amber);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink-mid);
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .begin-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink-mid); }
+  .begin-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink-mid); }
+  .begin-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  /* ─── QUIZ SCREEN ─── */
+  #quizScreen { display: none; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .q-counter {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .score-badge {
+    background: var(--amber-pale);
+    border: 1.5px solid var(--amber);
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  .progress-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 4px;
+    height: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #D9CDB8;
+  }
+  .progress-bar-fill {
+    background: var(--amber);
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* SVG timer ring */
+  .timer-ring-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .timer-ring-container {
+    position: relative;
+    width: 72px;
+    height: 72px;
+  }
+  .timer-ring-container svg {
+    transform: rotate(-90deg);
+  }
+  .timer-ring-bg { fill: none; stroke: var(--cream-dark); stroke-width: 5; }
+  .timer-ring-fg {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+  }
+  .timer-ring-fg.urgent { stroke: var(--rust); }
+  .timer-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .timeout-notice {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--rust);
+    margin-top: -10px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .timeout-notice.show { opacity: 1; }
+
+  .question-card {
+    background: #fff;
+    border: 1.5px solid #D9CDB8;
+    border-radius: 10px;
+    padding: 28px 26px;
+    margin-bottom: 18px;
+    box-shadow: 4px 4px 0 #D9CDB8;
+  }
+  .question-topic-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    background: var(--sage-light);
+    border-radius: 3px;
+    padding: 3px 8px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--cream-dark);
+    border: 1.5px solid #C9BDA6;
+    border-radius: 7px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ink-mid);
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.5;
+  }
+  .option-btn .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #C9BDA6;
+    color: var(--ink-mid);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--amber);
+    background: var(--amber-pale);
+  }
+  .option-btn:hover:not(:disabled) .opt-letter {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    font-weight: 600;
+  }
+  .option-btn.correct .opt-letter { background: var(--correct); color: #fff; }
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+    font-weight: 600;
+  }
+  .option-btn.wrong .opt-letter { background: var(--wrong); color: #fff; }
+  .option-btn.timeout-reveal {
+    background: var(--timeout-bg);
+    border-color: var(--timeout);
+    color: var(--timeout);
+    font-weight: 600;
+  }
+  .option-btn.timeout-reveal .opt-letter { background: var(--timeout); color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  .explanation-box {
+    background: var(--amber-pale);
+    border: 1.5px solid var(--amber);
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    margin-bottom: 20px;
+    line-height: 1.55;
+    display: none;
+  }
+  .explanation-box strong { color: var(--amber); }
+
+  .next-btn {
+    width: 100%;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 7px;
+    padding: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--amber);
+    transition: all 0.15s;
+    display: none;
+  }
+  .next-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--amber); }
+  .next-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--amber); }
+
+  /* ─── RESULT SCREEN ─── */
+  #resultScreen { display: none; max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+
+  .result-header {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .result-sub { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 32px; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .result-card {
+    background: #fff;
+    border: 1.5px solid #D9CDB8;
+    border-radius: 8px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 3px 3px 0 #D9CDB8;
+  }
+  .result-card .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .result-card .big-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .result-card.correct .big-num { color: var(--correct); }
+  .result-card.wrong .big-num { color: var(--wrong); }
+  .result-card.timeout .big-num { color: var(--timeout); }
+  .result-card.score .big-num { color: var(--amber); }
+  .result-card.time .big-num { color: var(--ink-mid); font-size: 1.6rem; }
+
+  .score-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 5px;
+    height: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1px solid #D9CDB8;
+  }
+  .score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--rust));
+    border-radius: 5px;
+    transition: width 1s ease;
+  }
+  .score-percent-label { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 32px; text-align: right; }
+
+  .result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn-primary {
+    flex: 1;
+    min-width: 140px;
+    background: var(--amber);
+    color: var(--ink);
+    border: none;
+    border-radius: 7px;
+    padding: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink-mid);
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink-mid); }
+  .btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    background: var(--cream-dark);
+    color: var(--ink-mid);
+    border: 1.5px solid #C9BDA6;
+    border-radius: 7px;
+    padding: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  /* ─── REVIEW SCREEN ─── */
+  #reviewScreen { display: none; max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  .review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .review-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .review-item {
+    background: #fff;
+    border: 1.5px solid #D9CDB8;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 2px 2px 0 #D9CDB8;
+  }
+  .review-item.rev-correct { border-color: var(--correct); }
+  .review-item.rev-wrong { border-color: var(--wrong); }
+  .review-item.rev-timeout { border-color: var(--timeout); }
+  .review-q-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .review-q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .review-answer-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+  .rev-tag {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .rev-tag.correct { background: var(--correct-bg); color: var(--correct); }
+  .rev-tag.wrong { background: var(--wrong-bg); color: var(--wrong); }
+  .rev-tag.timeout { background: var(--timeout-bg); color: var(--timeout); }
+  .rev-explanation { font-size: 0.82rem; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+
+  /* confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo-badge">OAU</span>
+  <span class="course-label"><span>ECN 101</span> — Elements of Microeconomics</span>
+</header>
+
+<!-- HOME -->
+<div id="homeScreen">
+  <div class="hero-tag">Academic Assessment Tool</div>
+  <h1 class="hero-title">Elements of Microeconomics</h1>
+  <p class="hero-sub">ECN 101 — A comprehensive quiz covering all 8 course topics</p>
+
+  <div class="stats-bar">
+    <div class="stat-pill"><span class="num" id="totalQCount">180</span><span class="lbl">Questions</span></div>
+    <div class="stat-pill"><span class="num">8</span><span class="lbl">Topics</span></div>
+    <div class="stat-pill"><span class="num">4</span><span class="lbl">Choices</span></div>
+  </div>
+
+  <div class="section-label">Select Topics</div>
+  <div class="topic-grid" id="topicGrid"></div>
+  <div class="topic-controls">
+    <button class="btn-text" onclick="selectAll()">Select All</button>
+    <button class="btn-text" onclick="clearAll()">Clear All</button>
+    <span style="font-size:0.78rem;color:var(--ink-soft);margin-left:auto;" id="selectedCount">0 topics selected</span>
+  </div>
+
+  <div class="config-row">
+    <div class="config-block">
+      <div class="section-label">Questions Per Session</div>
+      <div class="qty-btns" id="qtyBtns">
+        <button class="qty-btn" onclick="setQty(10)">10 Questions</button>
+        <button class="qty-btn" onclick="setQty(20)">20 Questions</button>
+        <button class="qty-btn" onclick="setQty(40)">40 Questions</button>
+        <button class="qty-btn" onclick="setQty(60)">60 Questions</button>
+        <button class="qty-btn active" onclick="setQty(999)">All Questions</button>
+      </div>
+    </div>
+    <div class="config-block">
+      <div class="section-label">Time Per Question</div>
+      <div class="timer-toggle">
+        <div class="toggle-switch" id="timerToggle" onclick="toggleTimer()"></div>
+        <span class="toggle-label">⏱ Enable per-question countdown</span>
+      </div>
+      <div class="timer-slider-wrap" id="sliderWrap" style="opacity:0.4;pointer-events:none">
+        <input type="range" class="timer-slider" id="timerSlider" min="10" max="90" value="30"
+          oninput="document.getElementById('timerVal').textContent=this.value+'s'">
+        <span class="timer-val" id="timerVal">30s</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="begin-btn" id="beginBtn" onclick="startQuiz()" disabled>Begin Quiz →</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen">
+  <div class="quiz-top">
+    <span class="q-counter" id="qCounter">Question 1 / 20</span>
+    <span class="score-badge" id="scoreBadge">Score: 0</span>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+  <div class="timer-ring-wrap" id="timerRingWrap" style="display:none">
+    <div class="timer-ring-container">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle class="timer-ring-bg" cx="36" cy="36" r="31"/>
+        <circle class="timer-ring-fg" id="timerRingFg" cx="36" cy="36" r="31"/>
+      </svg>
+      <div class="timer-text" id="timerText">30</div>
+    </div>
+  </div>
+  <div class="timeout-notice" id="timeoutNotice">⏰ Time's Up! Moving to next question…</div>
+
+  <div class="question-card">
+    <div class="question-topic-tag" id="qTopicTag"></div>
+    <div class="question-text" id="questionText"></div>
+  </div>
+  <div class="options-list" id="optionsList"></div>
+  <div class="explanation-box" id="explanationBox"></div>
+  <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen">
+  <h2 class="result-header">Quiz Complete!</h2>
+  <p class="result-sub">Here's how you did</p>
+  <div class="result-grid">
+    <div class="result-card correct"><div class="big-num" id="resCorrect">0</div><div class="big-label">Correct</div></div>
+    <div class="result-card wrong"><div class="big-num" id="resWrong">0</div><div class="big-label">Wrong</div></div>
+    <div class="result-card timeout"><div class="big-num" id="resTimeout">0</div><div class="big-label">Timed Out</div></div>
+    <div class="result-card score"><div class="big-num" id="resTotal">0</div><div class="big-label">Total</div></div>
+    <div class="result-card time"><div class="big-num" id="resTime">0:00</div><div class="big-label">Time Taken</div></div>
+  </div>
+  <div class="score-bar-wrap"><div class="score-bar-fill" id="scoreBarFill" style="width:0%"></div></div>
+  <div class="score-percent-label" id="scorePercentLabel">0%</div>
+  <div class="result-actions">
+    <button class="btn-primary" onclick="viewReview()">📋 View Answer Review</button>
+    <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
+    <button class="btn-primary" onclick="tryAgain()">Try Again →</button>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewScreen">
+  <div class="review-header">
+    <h2 class="review-title">Answer Review</h2>
+    <button class="btn-secondary" style="flex:none;padding:10px 18px" onclick="backToResults()">← Back to Results</button>
+  </div>
+  <div id="reviewList"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// QUESTION BANK — 180 questions across 8 topics
+// ═══════════════════════════════════════════════════════════════
+const ALL_QUESTIONS = [
+
+// ─── TOPIC 1: Nature & Method of Economics (30 questions) ───
+{t:"Nature & Method of Economics",q:"Which economist defined Economics as 'the science of wealth' in 'Wealth of Nations'?",o:["Alfred Marshall","Lionel Robbins","Adam Smith","Paul Samuelson"],a:2,e:"Adam Smith published 'Wealth of Nations' in 1776 and defined Economics as the science of wealth."},
+{t:"Nature & Method of Economics",q:"Who pioneered the welfare definition of Economics?",o:["Adam Smith","Alfred Marshall","Lionel Robbins","John Maynard Keynes"],a:1,e:"Alfred Marshall defined Economics as 'a study of mankind in the ordinary business of life' in 'Principles of Economics' (1890)."},
+{t:"Nature & Method of Economics",q:"Lionel Robbins defined Economics as the science studying human behaviour as a relationship between ends and scarce means with alternative uses. This is called the:",o:["Wealth definition","Welfare definition","Scarcity definition","Growth definition"],a:2,e:"Robbins' 1932 definition focusing on scarcity and choice is called the Scarcity definition."},
+{t:"Nature & Method of Economics",q:"The phrase 'invisible hand' was coined by:",o:["John Maynard Keynes","Alfred Marshall","Paul Samuelson","Adam Smith"],a:3,e:"Adam Smith used the 'invisible hand' metaphor to describe how self-interest guides resources to their best use."},
+{t:"Nature & Method of Economics",q:"Paul Samuelson's definition of Economics is superior to Robbins' primarily because it incorporates:",o:["The concept of utility","The time dimension through 'over time'","The role of government","Price theory"],a:1,e:"Samuelson's definition includes 'over time', making it dynamic and incorporating economic growth — something Robbins' definition lacked."},
+{t:"Nature & Method of Economics",q:"Positive economics is best described as:",o:["Concerned with what ought to be","Subjective in nature","Based on value judgements","Objective, describing how things are or will be"],a:3,e:"Positive economics deals with facts and testable statements, describing reality without value judgements."},
+{t:"Nature & Method of Economics",q:"Which of the following is a normative economic statement?",o:["Inflation is currently 10%","A fall in price raises quantity demanded","The minimum wage should be increased","Higher taxes reduce consumption"],a:2,e:"Normative statements involve value judgements about what 'should' or 'ought' to be, like wage policy prescriptions."},
+{t:"Nature & Method of Economics",q:"The method of reasoning that moves from general principles to specific conclusions is called:",o:["Inductive method","Empirical method","Deductive method","Normative method"],a:2,e:"Deductive reasoning ('descending process') moves from a general law to specific/individual cases."},
+{t:"Nature & Method of Economics",q:"Which is NOT a step in inductive reasoning?",o:["Identifying the problem","Collection of data","Formulation of assumptions","Inference"],a:2,e:"Formulation of assumptions is a step in deductive reasoning. Inductive steps are: identifying the problem, collecting data, and drawing inferences."},
+{t:"Nature & Method of Economics",q:"Alfred Marshall is widely regarded as the father of:",o:["Macroeconomics","Normative economics","Microeconomics","Political Economics"],a:2,e:"Marshall's work on demand, supply, and utility analysis established him as the father of microeconomics."},
+{t:"Nature & Method of Economics",q:"John Maynard Keynes is regarded as the father of macroeconomics due to his book:",o:["Wealth of Nations","Principles of Economics","An Essay on the Nature of Economic Science","The General Theory of Employment, Interest and Money"],a:3,e:"Keynes published 'The General Theory of Employment, Interest and Money' in 1936, founding macroeconomics."},
+{t:"Nature & Method of Economics",q:"Which language form in economics is described as the most powerful?",o:["Prose","Graphics","Mathematics","Verbal expression"],a:2,e:"Mathematics is considered the most powerful language of science for its precision and economy in conveying economic ideas."},
+{t:"Nature & Method of Economics",q:"An upward-sloping graph in economics indicates:",o:["A negative relationship between variables","A positive relationship between variables","No relationship between variables","An inverse relationship"],a:1,e:"An upward-sloping line shows that as one variable increases, the other also increases — a positive/direct relationship."},
+{t:"Nature & Method of Economics",q:"Ceteris paribus is a Latin phrase meaning:",o:["Everything changes","Other things being equal","Supply equals demand","Price is constant"],a:1,e:"Ceteris paribus means 'other things being equal', used to isolate the effect of a single variable."},
+{t:"Nature & Method of Economics",q:"Which criticism was levelled against the wealth definition of Economics?",o:["It ignored material goods","It over-emphasised human welfare","It solely focused on wealth and was branded 'gospel of mammon'","It excluded economic growth"],a:2,e:"The wealth definition was criticised for focusing only on wealth acquisition, earning degrading names like 'gospel of mammon' and 'dismal science'."},
+{t:"Nature & Method of Economics",q:"What distinguishes macroeconomics from microeconomics in terms of main determinant?",o:["Price is the determinant in macro; income in micro","Income is the main determinant in macro; price in micro","Both use price as the main determinant","Neither uses price or income"],a:1,e:"In macroeconomics, income is the main determinant of economic problems, whereas price is the main determinant in microeconomics."},
+{t:"Nature & Method of Economics",q:"The slope of a straight-line graph is calculated as:",o:["Y₂ + Y₁ / X₂ + X₁","(Y₂ − Y₁) / (X₂ − X₁)","(X₂ − X₁) / (Y₂ − Y₁)","Y × X"],a:1,e:"The slope (gradient) = vertical change / horizontal change = (Y₂−Y₁)/(X₂−X₁)."},
+{t:"Nature & Method of Economics",q:"A line parallel to the vertical (Y) axis has:",o:["Zero slope","Negative slope","Infinite slope","Unit slope"],a:2,e:"A vertical line has an infinite slope because the horizontal change (denominator) is zero."},
+{t:"Nature & Method of Economics",q:"Marshall's use of the term 'Economics' instead of 'Political Economics' was significant because it:",o:["Introduced scarcity into the definition","Divested Economics of political influences","Expanded the scope to include macroeconomics","Made Economics purely mathematical"],a:1,e:"By dropping 'Political', Marshall elevated Economics to the realm of sciences, free of political bias."},
+{t:"Nature & Method of Economics",q:"Which of the following is studied under MACROECONOMICS?",o:["Theory of consumer behaviour","Theory of production","National unemployment rate","Price determination in a single market"],a:2,e:"Macroeconomics studies aggregates — national income, employment, inflation, etc."},
+{t:"Nature & Method of Economics",q:"The statement 'What is true of the whole may not be true for the part' is used to explain:",o:["The paradox of value","The need for both micro and macroeconomics","The law of diminishing returns","Ceteris paribus assumption"],a:1,e:"This phrase highlights that micro and macro knowledge are both needed; what holds at one level may not hold at the other."},
+{t:"Nature & Method of Economics",q:"Partial equilibrium analysis is mainly associated with:",o:["Macroeconomics","General equilibrium theory","Microeconomics","Normative economics"],a:2,e:"Partial equilibrium analysis, which studies equilibrium in an individual market, is a microeconomic tool."},
+{t:"Nature & Method of Economics",q:"Jean-Baptiste Say (1767–1832) agreed with Adam Smith by defining Economics as:",o:["The study of human behaviour and scarce means","The study of the laws which govern wealth","The study of mankind in the ordinary business of life","The study of resource allocation over time"],a:1,e:"Say shared the Classical School view, defining Economics as 'the study of the laws which govern wealth'."},
+{t:"Nature & Method of Economics",q:"One limitation of graphical technique in economics is that:",o:["It cannot show relationships","It only works for one variable","A plane surface can only accommodate two or at most three variables","It is the least precise method"],a:2,e:"Graphs are limited to 2–3 variables; complex multi-variable relationships cannot be depicted on a 2D surface."},
+{t:"Nature & Method of Economics",q:"Robbins' definition was criticised for being 'too narrow' because:",o:["It ignored welfare","It concentrated primarily on microeconomic aspects like resource allocation","It excluded money","It had no time dimension"],a:1,e:"Robbins' definition was seen as too narrow for focusing on microeconomic allocation and ignoring macroeconomic concerns like growth."},
+{t:"Nature & Method of Economics",q:"Which school of economic thought pioneered the wealth definition?",o:["Neoclassical School","Keynesian School","Classical School","Monetarist School"],a:2,e:"Adam Smith and the Classical School developed the wealth definition of Economics."},
+{t:"Nature & Method of Economics",q:"A non-linear curve's slope at a given point is estimated by:",o:["Using the average of all points","Calculating the slope of a tangent line at that point","Using the formula (Y₂−Y₁)/(X₂−X₁) directly","Setting slope to zero"],a:1,e:"For non-linear curves, the slope at any point is found by calculating the slope of the tangent line drawn at that specific point."},
+{t:"Nature & Method of Economics",q:"Economics is classified as a social science primarily because:",o:["It uses mathematical models","Its subject matter (human behaviour) cannot be tested in a laboratory with utmost accuracy","It has universal laws","It makes predictions"],a:1,e:"The study of human economic behaviour is inherently imprecise and cannot be replicated in a laboratory, making Economics a social science."},
+{t:"Nature & Method of Economics",q:"Alfred Marshall regarded Economics as:",o:["A purely positive science","A science, pure and applied","A normative discipline","A branch of political science"],a:1,e:"Marshall's balanced view was that Economics is both a pure science (theoretical) and applied science (practical)."},
+{t:"Nature & Method of Economics",q:"Which of the following topics falls under MICROECONOMICS?",o:["National inflation rate","Aggregate demand","Theory of cost","Balance of payments"],a:2,e:"The Theory of Cost analyses individual firm production costs — a microeconomic topic."},
+
+// ─── TOPIC 2: Economizing Problem & Economic Systems (25 questions) ───
+{t:"Economizing Problem & Economic Systems",q:"The economizing problem arises from the interplay of:",o:["Inflation and unemployment","Unlimited human wants and scarcity of resources","Supply and demand","Government policy and private enterprise"],a:1,e:"The economizing problem stems from the basic conflict between unlimited human wants and the scarcity of resources to satisfy them."},
+{t:"Economizing Problem & Economic Systems",q:"A Production Possibility Curve (PPC) is also known as:",o:["Demand curve","Indifference curve","Production possibility frontier (PPF)","Supply curve"],a:2,e:"The PPC is also called PPF (Production Possibility Frontier) or PPB (Production Possibility Boundary)."},
+{t:"Economizing Problem & Economic Systems",q:"Which of the following is NOT an assumption of the PPC?",o:["Only two goods are produced","Technology is fixed","Resources can only produce one good","The economy's resources are fully employed"],a:2,e:"A key assumption of the PPC is that the same resources can be shifted between producing either good — not that they're restricted to one."},
+{t:"Economizing Problem & Economic Systems",q:"A point INSIDE the PPC represents:",o:["Full employment","Economic growth","Unemployment or underemployment of resources","Unattainable output"],a:2,e:"Points inside the PPC indicate that resources are not fully utilized — some are unemployed or underemployed."},
+{t:"Economizing Problem & Economic Systems",q:"An OUTWARD shift of the PPC indicates:",o:["A decrease in resources","Economic growth or improved technology","Increased scarcity","Movement along the curve"],a:1,e:"An outward shift of the PPC means the economy can now produce more of both goods — this is economic growth."},
+{t:"Economizing Problem & Economic Systems",q:"The PPC is CONCAVE to the origin because of:",o:["Constant opportunity cost","Decreasing opportunity cost","The law of increasing opportunity cost","Perfect resource mobility"],a:2,e:"As more of one good is produced, increasingly more of the other must be sacrificed — rising opportunity cost makes the PPC concave."},
+{t:"Economizing Problem & Economic Systems",q:"The law of increasing opportunity cost states that:",o:["Opportunity cost falls as production increases","Opportunity cost remains constant","Opportunity cost rises as more of a good is produced","Opportunity cost is zero at full employment"],a:2,e:"As production of a good increases, each additional unit requires sacrificing more of the alternative good."},
+{t:"Economizing Problem & Economic Systems",q:"Which fundamental economic question asks 'How should production be organized?'",o:["What to produce","For whom to produce","How to produce","When to produce"],a:2,e:"'How to produce' refers to the technique and organization of production."},
+{t:"Economizing Problem & Economic Systems",q:"In a Traditional Economic System, economic decisions are determined by:",o:["Supply and demand","Central government planning","Customs, traditions, and history","Individual self-interest"],a:2,e:"Traditional economies rely on age-old customs and traditions to determine production and distribution."},
+{t:"Economizing Problem & Economic Systems",q:"Which economic system is also called Laissez-Faire?",o:["Command economy","Traditional economy","Mixed economy","Pure capitalism / Free market economy"],a:3,e:"Pure Capitalism (Free Market) is also called Laissez-Faire — meaning minimal or no government interference."},
+{t:"Economizing Problem & Economic Systems",q:"Which of the following is an example of a country that practises capitalism?",o:["Cuba","North Korea","Vietnam","USA"],a:3,e:"The USA is a prominent example of a capitalist economy with private ownership and free markets."},
+{t:"Economizing Problem & Economic Systems",q:"A major disadvantage of pure capitalism is:",o:["Absence of competition","Government controls production","It leads to income inequality and class wars","Resources are collectively owned"],a:2,e:"Capitalism can lead to income inequality, creating class tensions between employers (bourgeoisie) and employees (proletariat)."},
+{t:"Economizing Problem & Economic Systems",q:"In a command/socialist economy, resource allocation is decided by:",o:["The invisible hand","Individual consumers","A central planning board appointed by government","Price signals in the market"],a:2,e:"Socialist economies use central planning authorities to allocate resources and direct economic activity."},
+{t:"Economizing Problem & Economic Systems",q:"Which of the following is a DISADVANTAGE of socialism?",o:["Wasteful competition exists","Income inequality is high","Consumer sovereignty is lost","Private monopoly flourishes"],a:2,e:"In socialist economies, central planning replaces consumer choice, so consumer sovereignty is effectively lost."},
+{t:"Economizing Problem & Economic Systems",q:"Nigeria, United Kingdom and Canada practise which economic system?",o:["Pure capitalism","Command economy","Traditional economy","Mixed economy"],a:3,e:"These countries combine private enterprise with government intervention — the hallmark of a mixed economy."},
+{t:"Economizing Problem & Economic Systems",q:"The barter system is most associated with which economic system?",o:["Capitalism","Mixed economy","Traditional economy","Command economy"],a:2,e:"Traditional economies typically use barter (exchange of goods for goods) rather than money."},
+{t:"Economizing Problem & Economic Systems",q:"Scale of preference is best described as:",o:["The rate at which one good substitutes another","A table of wants arranged in order of priority","The maximum output from given inputs","The price of a good relative to others"],a:1,e:"Scale of preference is a ranking of wants from most to least urgent, used to guide choices when resources are scarce."},
+{t:"Economizing Problem & Economic Systems",q:"Opportunity cost is best defined as:",o:["The monetary cost of a good","The next best alternative forgone when a choice is made","The total cost of production","The market price of an input"],a:1,e:"Opportunity cost represents the value of the best forgone alternative when a decision is made."},
+{t:"Economizing Problem & Economic Systems",q:"A point ON the PPC indicates:",o:["Unemployment","Unattainable output","Full and efficient use of all resources","Economic recession"],a:2,e:"Points on the PPC represent full employment — all resources are being used optimally."},
+{t:"Economizing Problem & Economic Systems",q:"Which of the following would cause the PPC to shift INWARD?",o:["Technological advancement","Discovery of new resources","A natural disaster destroying resources","Improved labour productivity"],a:2,e:"An inward shift indicates reduced productive capacity — natural disasters, war, or resource depletion can cause this."},
+{t:"Economizing Problem & Economic Systems",q:"In a free-market economy, the 'invisible hand' ensures:",o:["Government controls production","Individuals pursuing self-interest inadvertently benefit society","Resources are centrally allocated","Prices are fixed by authority"],a:1,e:"Adam Smith argued that self-interested individuals are guided by an 'invisible hand' to benefit the broader society."},
+{t:"Economizing Problem & Economic Systems",q:"Which is NOT a fundamental economic question?",o:["What to produce","How to produce","When to produce","For whom to produce"],a:2,e:"The five fundamental economic questions concern what, how, for whom, how much, and adaptability — not specifically 'when'."},
+{t:"Economizing Problem & Economic Systems",q:"Excessive competition in capitalism can lead to:",o:["Higher income equality","Elimination of monopolies","Emergence of a monopoly","Increased government regulation"],a:2,e:"Paradoxically, intense competition can destroy weaker firms, eventually leading to monopoly power for the survivor."},
+{t:"Economizing Problem & Economic Systems",q:"In a mixed economy, economic decisions are made by:",o:["Only the government","Only private individuals and firms","Both private individuals and the government","Only central planners"],a:2,e:"Mixed economies combine market forces and government intervention in decision-making."},
+{t:"Economizing Problem & Economic Systems",q:"The traditional economic system is most commonly found in:",o:["Industrialised nations","Urban areas of developed countries","Rural areas of Haiti, Papua New Guinea, and parts of Africa","North America and Europe"],a:2,e:"Traditional economies survive mainly in isolated rural communities with limited exposure to modern markets."},
+
+// ─── TOPIC 3: Theory of Consumer Behaviour (25 questions) ───
+{t:"Theory of Consumer Behaviour",q:"Utility is best defined as:",o:["The physical pleasure derived from a good","The want-satisfying power of a commodity","The market value of a good","The cost of producing a good"],a:1,e:"Utility is the ability or power of a good or service to satisfy human wants — distinct from pleasure or satisfaction."},
+{t:"Theory of Consumer Behaviour",q:"Satisfaction and utility are different because:",o:["Satisfaction is objective, utility is subjective","Utility is derived before consumption; satisfaction is derived after consumption","They are actually the same thing","Satisfaction is measurable, utility is not"],a:1,e:"Utility is the potential to satisfy (before consumption); satisfaction is the actual fulfilment (after consumption). Utility is the cause; satisfaction is the effect."},
+{t:"Theory of Consumer Behaviour",q:"The cardinalist approach measures utility in units called:",o:["Ordinals","Utils","Indifference units","Preference units"],a:1,e:"The cardinal approach uses imaginary numerical units called 'utils' to measure utility absolutely."},
+{t:"Theory of Consumer Behaviour",q:"The law of diminishing marginal utility states that:",o:["Total utility always increases","As more units are consumed, additional satisfaction eventually decreases","Marginal utility increases with consumption","Total utility falls from the first unit consumed"],a:1,e:"The law of DMU states that successive units of a good yield less and less additional satisfaction."},
+{t:"Theory of Consumer Behaviour",q:"When total utility is at its maximum, marginal utility is:",o:["Positive","Negative","Zero","Equal to total utility"],a:2,e:"TU reaches its peak (saturation point) when MU = 0. Beyond this, MU turns negative and TU begins to fall."},
+{t:"Theory of Consumer Behaviour",q:"The Diamond-Water paradox is explained by:",o:["Total utility determining price","Marginal utility determining price","The law of supply","Consumer equilibrium theory"],a:1,e:"Diamonds are scarce (high MU) so they command high prices; water is abundant (low MU) despite higher total utility. Price reflects MU, not TU."},
+{t:"Theory of Consumer Behaviour",q:"Consumer equilibrium for a single commodity (cardinalist) is achieved when:",o:["TU equals price","MU equals price","MU equals TU","Price equals zero"],a:1,e:"For a single good X, equilibrium is at MU_x = P_x — the last unit's additional satisfaction equals what was paid."},
+{t:"Theory of Consumer Behaviour",q:"The Law of Equimarginal Utility (Law of Substitution) states that consumer equilibrium for multiple goods is achieved when:",o:["TU per dollar is equal for all goods","MU per unit of expenditure is equalised across all goods","MU of each good is equal","Total expenditure on each good is the same"],a:1,e:"MU_A/P_A = MU_B/P_B = MU_C/P_C — the consumer reallocates spending until MU per currency unit is equal across goods."},
+{t:"Theory of Consumer Behaviour",q:"An indifference curve is defined as:",o:["A curve showing maximum combinations of goods given income","A curve joining combinations of two goods yielding equal utility","A curve showing diminishing marginal utility","A downward-sloping demand curve"],a:1,e:"An indifference curve joins all combinations of two goods that yield the same level of satisfaction to the consumer."},
+{t:"Theory of Consumer Behaviour",q:"Indifference curves are convex to the origin because of:",o:["The law of increasing opportunity cost","The law of diminishing marginal rate of commodity substitution","Consumer equilibrium condition","The law of supply"],a:1,e:"As a consumer gets more of one good, they are less willing to give up the other — diminishing MRCS makes ICs convex."},
+{t:"Theory of Consumer Behaviour",q:"A higher indifference curve (further from origin) represents:",o:["Lower utility","Equal utility to a lower curve","Higher utility","Zero marginal utility"],a:2,e:"Higher indifference curves represent higher levels of utility — the consumer prefers combinations on higher curves."},
+{t:"Theory of Consumer Behaviour",q:"Under the ordinalist approach, consumer equilibrium occurs at:",o:["The highest point of the budget line","Where the budget line is tangent to an indifference curve","Where MU equals price","Where TU is maximised"],a:1,e:"Ordinalist consumer equilibrium is at the tangency point between the budget line and the highest attainable indifference curve."},
+{t:"Theory of Consumer Behaviour",q:"The concept of progressive taxation is linked to the law of DMU because:",o:["Higher income earners have higher MU of money","As income rises, the MU of money falls, justifying higher tax rates","Lower earners pay more in taxes","MU increases with income"],a:1,e:"As income increases, the marginal utility of each additional naira falls, so taxing higher income at higher rates causes less welfare loss."},
+{t:"Theory of Consumer Behaviour",q:"Which type of utility is created when goods are transported to where they are needed?",o:["Form utility","Time utility","Place utility","Possession utility"],a:2,e:"Place utility is created by moving goods from locations where they are less desired to where they are needed."},
+{t:"Theory of Consumer Behaviour",q:"Utility is described as 'subjective' because:",o:["It can be measured precisely","It differs from one person to another","It is the same for all goods","It has physical existence"],a:1,e:"Utility is psychological and personal — alcohol has utility to a drinker but not to a non-drinker."},
+{t:"Theory of Consumer Behaviour",q:"The budget line in consumer theory shows:",o:["The maximum utility a consumer can achieve","The minimum expenditure required","Maximum combinations of two goods purchasable given income and prices","The consumer's preference ranking"],a:2,e:"The budget line (or income line) shows all combinations of two goods the consumer can buy given their income and the goods' prices."},
+{t:"Theory of Consumer Behaviour",q:"Indifference curves CANNOT intersect because:",o:["They slope downward","It would create a logical contradiction about utility levels","They are all parallel","They originate from the same point"],a:1,e:"If ICs intersected, a single point would imply two different utility levels simultaneously — a logical impossibility."},
+{t:"Theory of Consumer Behaviour",q:"The saturation point on a total utility curve is:",o:["Where MU equals price","The point of zero marginal utility and maximum total utility","Where TU equals MU","The minimum of the TU curve"],a:1,e:"The saturation point is where TU reaches its maximum and MU = 0. Any further consumption reduces TU."},
+{t:"Theory of Consumer Behaviour",q:"Hienrich Gossen was one of the first to formulate:",o:["The law of diminishing returns","The law of diminishing marginal utility","Consumer equilibrium theory","Indifference curve analysis"],a:1,e:"Gossen formulated an early version of DMU — later developed and popularised by Alfred Marshall."},
+{t:"Theory of Consumer Behaviour",q:"Utility and usefulness are different because:",o:["Only useful goods have utility","Harmful goods like alcohol and tobacco have utility but are not useful in health terms","Useful goods always have high utility","Utility only applies to material goods"],a:1,e:"Utility means want-satisfying power — goods harmful to health (alcohol, tobacco) still have utility if consumers desire them."},
+{t:"Theory of Consumer Behaviour",q:"Marginal utility (MU) is calculated as:",o:["TU/Quantity","ΔTU/ΔQuantity","Price × Quantity","TU − Price"],a:1,e:"MU = ΔTU/ΔQ — the change in total utility resulting from consuming one additional unit."},
+{t:"Theory of Consumer Behaviour",q:"When MU is positive but declining, total utility is:",o:["Falling","Zero","Rising but at a decreasing rate","Constant"],a:2,e:"As long as MU is positive (even if falling), each unit still adds to TU — so TU keeps rising but more slowly."},
+{t:"Theory of Consumer Behaviour",q:"Which assumption of DMU states that each unit of the commodity consumed must be identical?",o:["Cardinal measurement","Rational consumer","Homogeneity of units","Independent consumption"],a:2,e:"DMU assumes homogeneous units — each unit consumed must be the same in size, quality, and form."},
+{t:"Theory of Consumer Behaviour",q:"The ordinalist approach is also called:",o:["Cardinal utility analysis","Neoclassical utility analysis","Indifference theory","Marginal utility theory"],a:2,e:"The ordinalist approach ranks utility ordinally (1st, 2nd, 3rd) and is also known as indifference theory."},
+{t:"Theory of Consumer Behaviour",q:"An indifference curve touching the Y-axis implies:",o:["The consumer buys only good X","The consumer buys only good Y","The consumer is indifferent between all goods","The consumer has reached maximum utility"],a:1,e:"If an IC touches the Y-axis, none of good X is consumed — only good Y — contradicting the two-good assumption of IC analysis."},
+
+// ─── TOPIC 4: Understanding Individual Markets (25 questions) ───
+{t:"Understanding Individual Markets",q:"Demand in economics is backed by:",o:["The desire to own a good","Willingness and ability to pay","Government regulation","Market availability"],a:1,e:"Demand requires 'effective demand' — the desire must be backed by both willingness AND ability to pay."},
+{t:"Understanding Individual Markets",q:"The demand function is represented as:",o:["Qs = −c + dP","Qd = a + bP","Qd = a − bP","P = a + bQ"],a:2,e:"The demand function Qd = a − bP shows an inverse relationship between price (P) and quantity demanded (Qd)."},
+{t:"Understanding Individual Markets",q:"In the demand function Qd = a − bP, the term 'a' (shift parameter) represents:",o:["The slope of the demand curve","Quantity demanded when price is zero (the commodity is free)","The minimum price","The price elasticity"],a:1,e:"'a' is the y-intercept — the quantity demanded if the good were free (P = 0)."},
+{t:"Understanding Individual Markets",q:"The choke price is the price at which:",o:["Supply equals zero","Maximum quantity is demanded","Zero quantity is demanded","Profits are maximised"],a:2,e:"The choke price is found by setting Qd = 0 in the demand function. At this price or above, no consumer will buy."},
+{t:"Understanding Individual Markets",q:"Which type of demand occurs when two goods must be consumed together for greater utility?",o:["Substitute demand","Derived demand","Joint/complementary demand","Composite demand"],a:2,e:"Joint/complementary demand — goods like bread and butter are demanded together because they complement each other."},
+{t:"Understanding Individual Markets",q:"Derived demand occurs when a commodity is demanded:",o:["For its own sake","As a symbol of status","Not for itself but for what it can produce","Because of government policy"],a:2,e:"Derived demand — e.g. labour is demanded for what it can produce. All factors of production are in derived demand."},
+{t:"Understanding Individual Markets",q:"A change in quantity demanded is caused by:",o:["A change in consumer income","A change in the price of related goods","A change in the price of the commodity itself","A change in consumer taste"],a:2,e:"Movement along the demand curve (change in quantity demanded) is caused only by a change in the commodity's own price."},
+{t:"Understanding Individual Markets",q:"A shift in the demand curve (change in demand) is caused by:",o:["A change in the commodity's own price","Any factor affecting demand EXCEPT the commodity's own price","A change in quantity supplied","A movement along the existing curve"],a:1,e:"Change in demand = shift of the entire curve, caused by income, tastes, prices of related goods, etc. — but NOT the good's own price."},
+{t:"Understanding Individual Markets",q:"An increase in consumer income leads to INCREASED demand for:",o:["Inferior goods","Giffen goods","Normal goods","Veblen goods"],a:2,e:"For normal goods, higher income → higher demand. This is the standard income-demand relationship."},
+{t:"Understanding Individual Markets",q:"A Giffen good is characterised by:",o:["Demand falling when price falls","High income leading to higher demand","Being a luxury good","Demand rising with a price rise"],a:3,e:"Giffen goods violate the law of demand — a price increase leads to MORE demand, typically because the income effect dominates."},
+{t:"Understanding Individual Markets",q:"Veblen goods differ from Giffen goods in that Veblen goods are:",o:["Inferior goods consumed by low-income earners","Luxury goods consumed for status and prestige","Basic necessities with no substitutes","Goods with perfectly inelastic supply"],a:1,e:"Veblen goods (jewellery, iPhones) are purchased more as price rises because higher price signals higher status — unlike Giffen goods driven by necessity."},
+{t:"Understanding Individual Markets",q:"The law of supply states that, ceteris paribus:",o:["Higher price leads to lower quantity supplied","Lower price leads to higher quantity supplied","Higher price leads to higher quantity supplied","Price has no effect on supply"],a:2,e:"Law of supply: positive relationship between price and quantity supplied. Higher price → higher quantity supplied."},
+{t:"Understanding Individual Markets",q:"In the supply function Qs = −c + dP, the negative sign of 'c' indicates:",o:["Supply is zero at all prices","There is a minimum price required before any quantity is supplied","Supply decreases with price","The slope is negative"],a:1,e:"The negative shift parameter (−c) means supply only begins when price exceeds a minimum threshold."},
+{t:"Understanding Individual Markets",q:"Which of the following is NOT a determinant of supply?",o:["Cost of production","Level of technology","Consumer income","Government policy"],a:2,e:"Consumer income determines demand, not supply. Supply determinants include costs, technology, policy, and weather."},
+{t:"Understanding Individual Markets",q:"Joint supply occurs when:",o:["Two goods compete for the same resources","Production of one good necessarily produces another","Two goods satisfy the same want","One good is demanded for its use in production"],a:1,e:"Joint supply — e.g. beef and leather come from the same animal. Producing one automatically produces the other."},
+{t:"Understanding Individual Markets",q:"A rightward shift in the supply curve represents:",o:["A decrease in supply","An increase in supply","A rise in the price of the good","A fall in demand"],a:1,e:"A rightward shift = increase in supply — more is supplied at every price, due to favourable factors (lower costs, better technology)."},
+{t:"Understanding Individual Markets",q:"Competitive supply occurs when:",o:["Goods are produced jointly","Two goods share the same producer resources and compete for them","One good is demanded for another","Goods are inferior substitutes"],a:1,e:"Competitive supply — land can grow either corn OR wheat; producing more of one reduces the ability to produce the other."},
+{t:"Understanding Individual Markets",q:"Equilibrium in a market occurs when:",o:["Demand exceeds supply","Supply exceeds demand","Quantity demanded equals quantity supplied","Price is set by the government"],a:2,e:"Market equilibrium is the price at which Qd = Qs — no surplus or shortage exists."},
+{t:"Understanding Individual Markets",q:"When price is set ABOVE equilibrium (e.g., a price floor):",o:["Shortage occurs","Surplus occurs","Equilibrium is maintained","Demand increases"],a:1,e:"Above-equilibrium price → Qs > Qd → surplus (excess supply). Producers want to sell more than consumers want to buy."},
+{t:"Understanding Individual Markets",q:"When price is set BELOW equilibrium (e.g., a price ceiling):",o:["Surplus occurs","Equilibrium is maintained","Shortage occurs","Supply decreases automatically"],a:2,e:"Below-equilibrium price → Qd > Qs → shortage (excess demand). Consumers want to buy more than producers offer."},
+{t:"Understanding Individual Markets",q:"The backward-sloping supply curve of labour occurs when:",o:["Wages are too low to attract workers","Workers prefer leisure over extra work beyond a certain wage","Labour supply is perfectly elastic","Workers migrate to other countries"],a:1,e:"Beyond a certain wage, workers choose more leisure over more work — the labour supply curve bends backward."},
+{t:"Understanding Individual Markets",q:"Given Qd = 400 − 2P and Qs = 200 + 2P, the equilibrium price is:",o:["100","50","75","25"],a:1,e:"Set Qd = Qs: 400 − 2P = 200 + 2P → 4P = 200 → P = 50."},
+{t:"Understanding Individual Markets",q:"Future expectations of RISING prices will cause consumers to:",o:["Reduce demand now","Increase demand now, even if prices are already rising","Wait until prices fall","Shift to substitute goods"],a:1,e:"If consumers expect prices to rise further, they demand more now (demand increases despite current price rises) — an exception to the normal law."},
+{t:"Understanding Individual Markets",q:"An inferior good is one where:",o:["Price increases lead to more demand","Income increases lead to LESS demand","The good has no substitutes","Government controls its price"],a:1,e:"Inferior goods have a negative income-demand relationship: as income rises, consumers switch to better alternatives and demand less of the inferior good."},
+{t:"Understanding Individual Markets",q:"Which of the following correctly states the law of demand?",o:["Higher prices lead to higher quantity demanded, ceteris paribus","Lower prices lead to lower quantity demanded, ceteris paribus","Higher prices lead to lower quantity demanded, ceteris paribus","Price and quantity demanded are unrelated"],a:2,e:"Law of demand: ceteris paribus, price and quantity demanded are inversely related."},
+
+// ─── TOPIC 5: Elasticity (25 questions) ───
+{t:"Elasticity & Its Applications",q:"Price elasticity of demand measures:",o:["How price changes with income","The responsiveness of quantity demanded to a change in price","How supply changes with price","The ratio of total revenue to price"],a:1,e:"PED measures the degree of responsiveness of Qd to a change in the good's own price."},
+{t:"Elasticity & Its Applications",q:"If the price elasticity of demand coefficient is 0.4, demand is:",o:["Elastic","Unit elastic","Inelastic","Perfectly inelastic"],a:2,e:"|PED| < 1 means inelastic demand — quantity demanded is relatively unresponsive to price changes."},
+{t:"Elasticity & Its Applications",q:"Perfectly elastic demand is represented by:",o:["A vertical demand curve","A downward-sloping curve","A horizontal demand curve","An upward-sloping curve"],a:2,e:"Perfectly elastic demand (PED = ∞) is a horizontal line — any price above the prevailing one reduces Qd to zero."},
+{t:"Elasticity & Its Applications",q:"The arc elasticity formula is used to:",o:["Differentiate demand from supply elasticity","Calculate elasticity at a single point","Obtain a consistent elasticity value regardless of direction of movement","Measure income elasticity only"],a:2,e:"Arc elasticity uses the average of both prices and quantities: ΔQd/ΔP × (P₁+P₂)/(Q₁+Q₂), giving the same result in both directions."},
+{t:"Elasticity & Its Applications",q:"For a demand function Qd = 9000 − 500P, when P = 8, the quantity demanded is:",o:["5000","4000","9000","1000"],a:0,e:"Qd = 9000 − 500(8) = 9000 − 4000 = 5000."},
+{t:"Elasticity & Its Applications",q:"For the demand function Qd = 9000 − 500P at P = 8 (Qd = 5000), the price elasticity is:",o:["−0.8","−0.5","−1.0","−2.0"],a:0,e:"dQ/dP = −500. PED = −500 × (8/5000) = −0.8 (inelastic)."},
+{t:"Elasticity & Its Applications",q:"Positive income elasticity indicates:",o:["An inferior good","A normal good","A perfectly inelastic good","A Giffen good"],a:1,e:"For normal goods, income and quantity demanded move in the same direction → positive income elasticity."},
+{t:"Elasticity & Its Applications",q:"Negative income elasticity indicates:",o:["A luxury good","A normal good","An inferior good","A Giffen good"],a:2,e:"Inferior goods show a negative income-demand relationship (income rises, demand falls) → negative income elasticity."},
+{t:"Elasticity & Its Applications",q:"Cross elasticity of demand is used to determine:",o:["How price changes affect income","The type of relationship between two goods","Price changes in the money market","The government's tax incidence"],a:1,e:"Cross PED measures how demand for good A responds to a price change in good B, revealing whether the goods are substitutes, complements, or unrelated."},
+{t:"Elasticity & Its Applications",q:"If cross elasticity between goods A and B is negative, the goods are:",o:["Substitutes","Unrelated","Complements","Inferior goods"],a:2,e:"Negative cross PED means the goods are complements — when the price of one rises, demand for the other falls."},
+{t:"Elasticity & Its Applications",q:"If cross elasticity between goods A and B is positive, the goods are:",o:["Complements","Unrelated","Inferior","Substitutes"],a:3,e:"Positive cross PED means the goods are substitutes — when the price of one rises, demand for the other increases as consumers switch."},
+{t:"Elasticity & Its Applications",q:"A product with many substitutes tends to have:",o:["Inelastic demand","Perfectly inelastic demand","Elastic demand","Unit elastic demand"],a:2,e:"Many substitutes means consumers can easily switch when price rises → demand is more elastic."},
+{t:"Elasticity & Its Applications",q:"Necessities tend to have __________ price elasticity of demand.",o:["Elastic","Perfectly elastic","Inelastic","Unit elastic"],a:2,e:"Necessities (food, medicine) have inelastic demand because consumers continue to buy them even at higher prices."},
+{t:"Elasticity & Its Applications",q:"The incidence of an indirect tax falls ENTIRELY on the consumer when demand is:",o:["Elastic","Unit elastic","Inelastic","Perfectly inelastic"],a:3,e:"With perfectly inelastic demand, the producer can pass the entire tax to the consumer via price increases, with no loss in quantity sold."},
+{t:"Elasticity & Its Applications",q:"The incidence of an indirect tax falls ENTIRELY on the producer when demand is:",o:["Perfectly elastic","Perfectly inelastic","Inelastic","Unit elastic"],a:0,e:"With perfectly elastic demand, any price increase drives Qd to zero, so the producer must absorb the entire tax."},
+{t:"Elasticity & Its Applications",q:"With unit elastic demand, total revenue:",o:["Increases when price rises","Decreases when price rises","Remains unchanged when price changes","Equals zero"],a:2,e:"Unit elasticity (PED = 1) means % change in price = % change in Qd → total revenue (P × Q) stays constant."},
+{t:"Elasticity & Its Applications",q:"The price elasticity of supply is HIGHER when:",o:["Production takes a long time","Producers can easily switch between producing different goods","There are barriers to entry","The good is a necessity"],a:1,e:"Supply is more elastic when producers can readily redirect resources — quick adjustment ability raises supply elasticity."},
+{t:"Elasticity & Its Applications",q:"Paintings by a famous deceased artist have PERFECTLY INELASTIC supply because:",o:["They are luxury goods","Their supply cannot be increased regardless of price","They have many substitutes","Demand for them is inelastic"],a:1,e:"No more can be produced — supply is fixed regardless of price."},
+{t:"Elasticity & Its Applications",q:"In the LONG RUN, demand tends to become:",o:["More inelastic","More elastic","Perfectly inelastic","Perfectly elastic"],a:1,e:"Over time, consumers find more substitutes and adjust spending habits → demand becomes more elastic."},
+{t:"Elasticity & Its Applications",q:"A habit-forming good like cigarettes tends to have:",o:["Elastic demand","Perfectly elastic demand","Inelastic demand","Zero elasticity"],a:2,e:"Addiction makes consumers insensitive to price changes → inelastic demand."},
+{t:"Elasticity & Its Applications",q:"With FAIRLY ELASTIC demand, the incidence of a tax is:",o:["Borne entirely by the consumer","Borne entirely by the producer","Shared, with the producer bearing the greater burden","Borne equally by both"],a:2,e:"Elastic demand means consumers respond strongly to price rises, so the producer cannot fully pass on the tax — the producer bears more."},
+{t:"Elasticity & Its Applications",q:"With FAIRLY INELASTIC demand, the incidence of a tax is:",o:["Borne entirely by the producer","Shared, with the consumer bearing the greater burden","Borne equally by both","Borne entirely by the government"],a:1,e:"Inelastic demand means consumers keep buying even at higher prices, so the producer easily shifts most of the tax burden to them."},
+{t:"Elasticity & Its Applications",q:"Income elasticity between 0 and 1 indicates:",o:["An inferior good","A luxury good","A necessity (normal good with inelastic income response)","A Giffen good"],a:2,e:"0 < YED < 1 means demand rises with income but less than proportionately — a necessity."},
+{t:"Elasticity & Its Applications",q:"Income elasticity GREATER than 1 indicates:",o:["An inferior good","A necessity","A luxury good","A Giffen good"],a:2,e:"YED > 1 means demand rises more than proportionately with income — the good is a luxury."},
+{t:"Elasticity & Its Applications",q:"A commodity taking a very small proportion of consumer income tends to have:",o:["Elastic demand","Inelastic demand","Perfectly elastic demand","Unit elastic demand"],a:1,e:"When a good takes up little income (e.g., a pencil), a price change barely affects the consumer's budget → inelastic demand."},
+
+// ─── TOPIC 6: Theory of Production (20 questions) ───
+{t:"Theory of Production",q:"Production in economics is defined as:",o:["The manufacture of goods in a factory","The creation of utility through processes yielding goods and services","The distribution of goods to consumers","The financing of business activities"],a:1,e:"Economic production = the creation of utility (any process that makes goods/services capable of satisfying wants)."},
+{t:"Theory of Production",q:"The production function Q = f(L, K, N, E) shows the relationship between:",o:["Price and quantity","Factor inputs and outputs","Cost and revenue","Supply and demand"],a:1,e:"The production function expresses how factor inputs (Labour, Capital, Land, Entrepreneur) combine to produce output."},
+{t:"Theory of Production",q:"In the SHORT RUN period of production:",o:["All factors are variable","No factors can be changed","At least one factor is fixed while others are variable","Only capital is variable"],a:2,e:"In the short run, at least one factor (typically capital or land) is fixed; others (typically labour) are variable."},
+{t:"Theory of Production",q:"The law of variable proportions states that as more of a variable factor is applied to a fixed factor:",o:["Total production increases continuously","Total production first increases, then remains constant, then declines","Average product always remains constant","Marginal product is always positive"],a:1,e:"The law of variable proportions describes three stages: increasing returns, diminishing returns, and negative returns."},
+{t:"Theory of Production",q:"The law of diminishing returns is best described as:",o:["The first stage of the law of variable proportions","The second stage of the law of variable proportions","The third stage of the law of variable proportions","A long-run phenomenon"],a:1,e:"Diminishing returns (Stage 2) is where MP starts to fall — this is also called the law of diminishing returns specifically."},
+{t:"Theory of Production",q:"Average Product (AP) is calculated as:",o:["ΔTP/ΔQL","TP/QL","MP × QL","TC/Q"],a:1,e:"AP = TP/Q_L — total output divided by the number of variable factor units employed."},
+{t:"Theory of Production",q:"Marginal Product (MP) is calculated as:",o:["TP/QL","AP × QL","ΔTP/ΔQL","TC/QL"],a:2,e:"MP = ΔTP/ΔQ_L — the additional output from employing one more unit of the variable factor."},
+{t:"Theory of Production",q:"MP equals AP at:",o:["The maximum of MP","The zero point of MP","The maximum of AP","The minimum of AP"],a:2,e:"MP intersects AP at AP's maximum point. When MP > AP, AP rises; when MP < AP, AP falls."},
+{t:"Theory of Production",q:"Total product reaches its maximum when:",o:["MP is positive","MP is greater than AP","MP equals zero","AP is at maximum"],a:2,e:"TP stops increasing and reaches its peak when MP = 0. After this, MP turns negative and TP declines."},
+{t:"Theory of Production",q:"MP is the slope of the:",o:["AP curve","TC curve","TP curve","MC curve"],a:2,e:"Marginal product represents the rate of change of total product — it is the slope of the TP curve."},
+{t:"Theory of Production",q:"Increasing returns to scale occurs when a percentage increase in inputs leads to:",o:["An equal percentage increase in output","A smaller percentage increase in output","A larger percentage increase in output","No change in output"],a:2,e:"Increasing returns to scale: doubling inputs more than doubles output."},
+{t:"Theory of Production",q:"Constant returns to scale occurs when:",o:["Output increases faster than inputs","Output increases at the same rate as inputs","Output increases slower than inputs","Output decreases"],a:1,e:"Constant returns to scale: a 100% increase in inputs leads to exactly 100% increase in output."},
+{t:"Theory of Production",q:"Decreasing returns to scale occurs when:",o:["Output increases faster than inputs","Output increases at the same rate as inputs","Output increases slower than the percentage increase in inputs","Output doubles when inputs double"],a:2,e:"Decreasing returns to scale: doubling inputs less than doubles output."},
+{t:"Theory of Production",q:"Internal economies of scale are advantages enjoyed by:",o:["The entire industry","The economy as a whole","A specific firm that produces on a large scale","Only new entrant firms"],a:2,e:"Internal economies accrue specifically to the expanding firm — e.g. technical, managerial, and financial economies."},
+{t:"Theory of Production",q:"External economies of scale are advantages that accrue to:",o:["A single large firm","All firms in an industry as the industry expands","Only firms in perfect competition","New firms entering the industry"],a:1,e:"External economies benefit all firms in an industry — e.g. concentration of skilled labour, bulk purchase discounts shared across the industry."},
+{t:"Theory of Production",q:"Which is an example of a FINANCIAL economy of scale?",o:["Using cost-efficient machines","Buying raw materials in bulk","Obtaining cheaper finance from banks due to the firm's large size","Employing specialist managers"],a:2,e:"Financial economies: large firms have better collateral and creditworthiness, enabling them to borrow at lower interest rates."},
+{t:"Theory of Production",q:"Stage 3 (Negative Returns) of the law of variable proportions occurs when:",o:["MP is positive but declining","AP is at maximum","MP is zero","MP turns negative and TP begins to fall"],a:3,e:"Negative returns stage: too many variable factors for the fixed factor; MP < 0 and TP declines."},
+{t:"Theory of Production",q:"In the LONG RUN:",o:["At least one factor is fixed","All factors of production are variable","Only labour is variable","Technology is fixed"],a:1,e:"The long run is defined as the period in which ALL factors of production can be varied."},
+{t:"Theory of Production",q:"Stage 1 (Increasing Returns) of the law of variable proportions ends when:",o:["TP starts to fall","MP = 0","MP and AP intersect (AP is at maximum)","TFC = 0"],a:2,e:"Stage 1 ends and Stage 2 begins at the maximum of AP, which is where MP = AP."},
+{t:"Theory of Production",q:"Risk-bearing economy of scale refers to:",o:["A firm using new technology","A large firm spreading risk across multiple products or services","A firm obtaining cheaper inputs","A firm achieving lower advertising costs per unit"],a:1,e:"Large firms can diversify their product range, spreading risk so that a failure in one area is offset by success in others."},
+
+// ─── TOPIC 7: Theory of Cost (15 questions) ───
+{t:"Theory of Cost",q:"Accounting cost includes ONLY:",o:["Implicit costs","Both explicit and implicit costs","Explicit costs (payments to external suppliers)","Opportunity costs"],a:2,e:"Accountants record only explicit costs — actual monetary payments made to outside suppliers of inputs."},
+{t:"Theory of Cost",q:"Economic (total) cost includes:",o:["Only explicit costs","Only implicit costs","Both explicit and implicit costs","Only fixed costs"],a:2,e:"Economists include both explicit (out-of-pocket) and implicit (opportunity) costs in total economic cost."},
+{t:"Theory of Cost",q:"Implicit costs are best described as:",o:["Payments for raw materials","Wages paid to workers","The imputed value of the owner's own resources used in the business","Depreciation on purchased equipment"],a:2,e:"Implicit costs = forgone returns on owner-provided resources, e.g., the salary the owner could earn elsewhere."},
+{t:"Theory of Cost",q:"Total Fixed Cost (TFC) when output is zero is:",o:["Zero","Equal to variable cost","Still positive — fixed costs exist even with no output","Equal to total cost"],a:2,e:"Fixed costs (rent, salaries of permanent staff) are paid regardless of output level, even when output is zero."},
+{t:"Theory of Cost",q:"Total Variable Cost (TVC) when output is zero is:",o:["Equal to fixed cost","Positive","Zero","Equal to marginal cost"],a:2,e:"Variable costs (raw materials, fuel) are only incurred when production occurs. With zero output, TVC = 0."},
+{t:"Theory of Cost",q:"Average Fixed Cost (AFC) as output INCREASES:",o:["Rises continuously","Falls continuously","Remains constant","First rises then falls"],a:1,e:"AFC = TFC/Q. As Q increases, fixed costs are spread over more units, so AFC falls continuously."},
+{t:"Theory of Cost",q:"Marginal Cost (MC) is calculated as:",o:["TC/Q","TVC/Q","ΔTC/ΔQ","TFC × Q"],a:2,e:"MC = ΔTC/ΔQ — the additional cost of producing one more unit of output."},
+{t:"Theory of Cost",q:"The MC curve intersects both the AVC and ATC curves at their:",o:["Maximum points","Starting points","Minimum points","Midpoints"],a:2,e:"MC always cuts AVC and ATC from below at their minimum points — representing the most efficient scale of production."},
+{t:"Theory of Cost",q:"Both the AVC and ATC curves take a __________ shape.",o:["J-shape","U-shape","Inverted U-shape","Straight line"],a:1,e:"AVC and ATC are U-shaped due to increasing then diminishing returns — costs first fall then rise per unit."},
+{t:"Theory of Cost",q:"Accountant's profit tends to be HIGHER than economist's profit because:",o:["Accountants ignore explicit costs","Accountants include implicit costs that economists ignore","Accountants ignore implicit costs that economists include","Economists include explicit costs twice"],a:2,e:"Accountants exclude implicit costs from their cost calculations, making accounting profit higher than economic profit."},
+{t:"Theory of Cost",q:"Which is NOT a fixed cost?",o:["Rent on manufacturing facility","Depreciation of equipment","Cost of raw materials consumed","Salary of the company CEO"],a:2,e:"Raw materials are consumed only when production occurs — their cost varies with output, making them a variable cost."},
+{t:"Theory of Cost",q:"When MC is BELOW ATC, the ATC curve is:",o:["Rising","Constant","Falling","At its minimum"],a:2,e:"When each additional unit costs less than the current average, it pulls the average down — ATC falls when MC < ATC."},
+{t:"Theory of Cost",q:"Total Cost (TC) = TFC + TVC. When output is zero, TC equals:",o:["Zero","TVC","TFC","Marginal cost"],a:2,e:"At zero output, TVC = 0, so TC = TFC + 0 = TFC. Fixed costs are the starting point of the TC curve."},
+{t:"Theory of Cost",q:"The concept of opportunity cost is most closely linked to:",o:["Explicit costs","Fixed costs","Implicit costs","Marginal costs"],a:2,e:"Implicit costs represent the opportunity cost of using owned resources — the forgone returns from the next best alternative."},
+{t:"Theory of Cost",q:"In a perfectly competitive market, profit maximisation occurs where:",o:["TC is minimised","AC is at maximum","MC equals MR","TFC = 0"],a:2,e:"The universal profit-maximisation condition is MC = MR (marginal cost equals marginal revenue)."},
+
+// ─── TOPIC 8: Basic Market Models (15 questions) ───
+{t:"Basic Market Models",q:"A market is best defined as:",o:["A physical location where goods are sold","Any arrangement bringing buyers and sellers together to exchange","A government-regulated trading post","A factory where goods are produced"],a:1,e:"A market doesn't require a physical location — it refers to any arrangement (physical, online, or otherwise) enabling exchange between buyers and sellers."},
+{t:"Basic Market Models",q:"In perfect competition, firms are called PRICE TAKERS because:",o:["They set prices for the market","They are too numerous and small to individually influence market price","The government sets their prices","They follow the monopolist's price"],a:1,e:"With many small firms selling homogeneous products, no single firm can influence the market price — they take it as given."},
+{t:"Basic Market Models",q:"Which is NOT a feature of perfect competition?",o:["Homogeneous products","Perfect knowledge","Barriers to entry","Freedom of entry and exit"],a:2,e:"Barriers to entry exist in monopoly, not perfect competition. Perfect competition requires free entry and exit."},
+{t:"Basic Market Models",q:"Allocative efficiency in perfect competition is achieved when:",o:["P > MC","P < MC","P = MC","MC = 0"],a:2,e:"Allocative efficiency: P = MC means goods are produced up to the point where the benefit to consumers equals the cost to producers."},
+{t:"Basic Market Models",q:"A monopolist is a PRICE MAKER because:",o:["There are many firms in the market","There is only one seller, giving control over price","The government fixes prices for the monopolist","The monopolist sets both price and quantity simultaneously"],a:1,e:"With a single seller, the monopolist faces the entire market demand curve and can set price (though not simultaneously both price and quantity)."},
+{t:"Basic Market Models",q:"Which condition must hold for price discrimination to be profitable?",o:["All markets must have the same price elasticity","It must be possible for buyers to resell across markets","The seller must be able to segregate buyers by their elasticities","The product must be homogeneous"],a:2,e:"The seller must be able to group buyers by elasticity, charge different prices accordingly, and prevent resale between markets."},
+{t:"Basic Market Models",q:"In the LONG RUN, perfect competition earns:",o:["Supernormal profit","Normal profit only","Economic losses","Zero revenue"],a:1,e:"Free entry erodes supernormal profit in the long run until only normal profit remains (P = AC)."},
+{t:"Basic Market Models",q:"In the LONG RUN, a monopoly earns:",o:["Only normal profit","Supernormal profit (due to barriers to entry)","Economic losses","Zero profit"],a:1,e:"Barriers to entry prevent new firms from competing away the monopolist's supernormal profit in the long run."},
+{t:"Basic Market Models",q:"Monopolistic competition is characterised by:",o:["One seller with no substitutes","Few firms with identical products","Many sellers with differentiated products","Many sellers with identical products"],a:2,e:"Monopolistic competition combines many sellers (like PC) with differentiated products (like monopoly) — consumers view products as close but not perfect substitutes."},
+{t:"Basic Market Models",q:"A key feature of oligopoly is:",o:["Perfect mobility of resources","No advertising","Interdependence among the few firms","Homogeneous products always"],a:2,e:"In oligopoly, firms are so few that each must consider how rivals will react to its decisions — strategic interdependence."},
+{t:"Basic Market Models",q:"Collusive oligopoly involves:",o:["Firms competing aggressively on price","Firms cooperating (formally or informally) to fix prices or output","Firms differentiating products heavily","Each firm ignoring rivals"],a:1,e:"Collusive oligopoly: firms (cartel) agree to behave as a collective monopolist to maximise joint profits."},
+{t:"Basic Market Models",q:"A monopsony is a market with:",o:["One seller and many buyers","One buyer and many sellers","Two sellers","Many buyers and sellers"],a:1,e:"Monopsony = single buyer (e.g. a single employer in a labour market) with significant market power over sellers."},
+{t:"Basic Market Models",q:"The kinked demand curve is a unique feature of:",o:["Perfect competition","Monopoly","Oligopoly","Monopolistic competition"],a:2,e:"The kinked demand curve explains price rigidity in oligopoly — rivals match price cuts but ignore price rises."},
+{t:"Basic Market Models",q:"In monopolistic competition, excessive advertising leads to:",o:["Lower prices for consumers","Higher prices and allocative inefficiency","Perfect competition outcomes","More homogeneous products"],a:1,e:"Heavy spending on advertising and branding is a cost that gets passed on to consumers through higher prices, and resources are diverted from productive use."},
+{t:"Basic Market Models",q:"Which equilibrium condition distinguishes a monopoly from perfect competition?",o:["P = MC in monopoly","MC = MR = AR in monopoly","MR = MC < AR in monopoly","MR > MC in perfect competition"],a:2,e:"Monopoly equilibrium: MR = MC, but P (= AR) > MR = MC. In perfect competition, MR = MC = AR = P."},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// TOPICS
+// ═══════════════════════════════════════════════════════════════
+const TOPICS = [...new Set(ALL_QUESTIONS.map(q => q.t))];
+
+// State
+let selectedTopics = new Set(TOPICS);
+let selectedQty = 999;
+let timerEnabled = false;
+let timerSeconds = 30;
+let sessionQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let wrongCount = 0;
+let timeoutCount = 0;
+let startTime = null;
+let timerInterval = null;
+let timerCirc = 2 * Math.PI * 31;
+let reviewData = [];
+
+// ═══ INIT ═══
+function init() {
+  renderTopics();
+  updateTotalCount();
+  updateBeginBtn();
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+  TOPICS.forEach(t => {
+    const chip = document.createElement('button');
+    chip.className = 'topic-chip' + (selectedTopics.has(t) ? ' active' : '');
+    chip.innerHTML = `<span class="check">✓</span>${t}`;
+    chip.onclick = () => toggleTopic(t, chip);
+    grid.appendChild(chip);
+  });
+  updateSelectedCount();
+}
+
+function toggleTopic(t, chip) {
+  if (selectedTopics.has(t)) { selectedTopics.delete(t); chip.classList.remove('active'); }
+  else { selectedTopics.add(t); chip.classList.add('active'); }
+  updateSelectedCount();
+  updateBeginBtn();
+}
+function selectAll() { selectedTopics = new Set(TOPICS); renderTopics(); updateBeginBtn(); }
+function clearAll() { selectedTopics.clear(); renderTopics(); updateBeginBtn(); }
+function updateSelectedCount() {
+  document.getElementById('selectedCount').textContent = selectedTopics.size + ' topic' + (selectedTopics.size !== 1 ? 's' : '') + ' selected';
+}
+function updateTotalCount() {
+  document.getElementById('totalQCount').textContent = ALL_QUESTIONS.length;
+}
+function setQty(n) {
+  selectedQty = n;
+  document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+function toggleTimer() {
+  timerEnabled = !timerEnabled;
+  const tog = document.getElementById('timerToggle');
+  const wrap = document.getElementById('sliderWrap');
+  tog.classList.toggle('on', timerEnabled);
+  wrap.style.opacity = timerEnabled ? '1' : '0.4';
+  wrap.style.pointerEvents = timerEnabled ? 'auto' : 'none';
+}
+function updateBeginBtn() {
+  document.getElementById('beginBtn').disabled = selectedTopics.size === 0;
+}
+
+// ═══ START ═══
+function startQuiz() {
+  timerSeconds = parseInt(document.getElementById('timerSlider').value);
+  let pool = ALL_QUESTIONS.filter(q => selectedTopics.has(q.t));
+  // shuffle
+  pool = pool.sort(() => Math.random() - 0.5);
+  sessionQuestions = selectedQty === 999 ? pool : pool.slice(0, Math.min(selectedQty, pool.length));
+  currentIndex = 0; score = 0; wrongCount = 0; timeoutCount = 0;
+  reviewData = [];
+  startTime = Date.now();
+  document.getElementById('homeScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = sessionQuestions[currentIndex];
+  const total = sessionQuestions.length;
+
+  document.getElementById('qCounter').textContent = `Question ${currentIndex + 1} / ${total}`;
+  document.getElementById('scoreBadge').textContent = `Score: ${score}`;
+  document.getElementById('progressFill').style.width = `${(currentIndex / total) * 100}%`;
+  document.getElementById('qTopicTag').textContent = q.t;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('explanationBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('timeoutNotice').classList.remove('show');
+
+  const letters = ['A','B','C','D'];
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, q);
+    list.appendChild(btn);
+  });
+
+  if (timerEnabled) {
+    document.getElementById('timerRingWrap').style.display = 'flex';
+    startTimer(q);
+  } else {
+    document.getElementById('timerRingWrap').style.display = 'none';
+  }
+}
+
+function startTimer(q) {
+  clearInterval(timerInterval);
+  let timeLeft = timerSeconds;
+  const fg = document.getElementById('timerRingFg');
+  const txt = document.getElementById('timerText');
+  fg.style.strokeDasharray = timerCirc;
+  fg.style.strokeDashoffset = 0;
+  fg.classList.remove('urgent');
+  txt.textContent = timeLeft;
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    txt.textContent = timeLeft;
+    fg.style.strokeDashoffset = timerCirc * (1 - timeLeft / timerSeconds);
+    if (timeLeft <= 5) fg.classList.add('urgent');
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      handleTimeout(q);
+    }
+  }, 1000);
+}
+
+function handleTimeout(q) {
+  timeoutCount++;
+  document.getElementById('timeoutNotice').classList.add('show');
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.a) b.classList.add('timeout-reveal');
+  });
+  showExplanation(q);
+  reviewData.push({ q: q.q, userAns: -1, correct: q.a, opts: q.o, exp: q.e, status: 'timeout' });
+  setTimeout(() => { document.getElementById('nextBtn').style.display = 'block'; }, 500);
+}
+
+function selectAnswer(chosen, q) {
+  clearInterval(timerInterval);
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  if (chosen === q.a) {
+    btns[chosen].classList.add('correct');
+    score++;
+    reviewData.push({ q: q.q, userAns: chosen, correct: q.a, opts: q.o, exp: q.e, status: 'correct' });
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.a].classList.add('correct');
+    wrongCount++;
+    reviewData.push({ q: q.q, userAns: chosen, correct: q.a, opts: q.o, exp: q.e, status: 'wrong' });
+  }
+  document.getElementById('scoreBadge').textContent = `Score: ${score}`;
+  showExplanation(q);
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function showExplanation(q) {
+  const box = document.getElementById('explanationBox');
+  box.innerHTML = `<strong>Explanation:</strong> ${q.e}`;
+  box.style.display = 'block';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= sessionQuestions.length) { showResults(); return; }
+  renderQuestion();
+}
+
+// ═══ RESULTS ═══
+function showResults() {
+  clearInterval(timerInterval);
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const total = sessionQuestions.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  document.getElementById('resCorrect').textContent = score;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resTimeout').textContent = timeoutCount;
+  document.getElementById('resTotal').textContent = total;
+  document.getElementById('resTime').textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+  document.getElementById('scorePercentLabel').textContent = `Score: ${pct}% (${score}/${total})`;
+  setTimeout(() => {
+    document.getElementById('scoreBarFill').style.width = pct + '%';
+  }, 100);
+  if (pct >= 70) launchConfetti();
+}
+
+function launchConfetti() {
+  const colors = ['#C8922A','#E8B84B','#B85C2A','#5A7A6A','#FAF7F2','#1A1208'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+function viewReview() {
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('reviewScreen').style.display = 'block';
+  const letters = ['A','B','C','D'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  reviewData.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = `review-item rev-${r.status}`;
+    const statusIcon = r.status === 'correct' ? '✓' : r.status === 'wrong' ? '✗' : '⏰';
+    const userText = r.userAns === -1 ? 'Timed out' : `Your answer: ${letters[r.userAns]}. ${r.opts[r.userAns]}`;
+    div.innerHTML = `
+      <div class="review-q-num">Q${i+1} — ${statusIcon} ${r.status.toUpperCase()}</div>
+      <div class="review-q-text">${r.q}</div>
+      <div class="review-answer-row">
+        <span class="rev-tag correct">✓ ${letters[r.correct]}. ${r.opts[r.correct]}</span>
+        ${r.status !== 'correct' ? `<span class="rev-tag ${r.status}">${userText}</span>` : ''}
+      </div>
+      <div class="rev-explanation">${r.exp}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function backToResults() {
+  document.getElementById('reviewScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+}
+function goHome() {
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('homeScreen').style.display = 'block';
+}
+function tryAgain() {
+  document.getElementById('resultScreen').style.display = 'none';
+  startQuiz();
+}
+
+init();
+</script>
+</body>
+</html>
